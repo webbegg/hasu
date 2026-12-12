@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+eval-runs/
+.env*
+.DS_Store
+src-tauri/target

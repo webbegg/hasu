@@ -1,0 +1,21 @@
+/* The #cards gallery (S10, dev only): each theme on its own background. */
+.gallery-theme {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+.gallery-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.gallery-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--text-3);
+}

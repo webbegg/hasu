@@ -1,0 +1,32 @@
+[package]
+name = "hasu"
+version = "0.1.0"
+description = "Hasu, the desktop shell with the Mac activity tracker"
+authors = ["Marcos Juan"]
+license = "MIT"
+repository = "https://github.com/webbegg/hasu"
+edition = "2024"
+rust-version = "1.90"
+
+[lib]
+name = "hasu_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+# tray-icon: the lotus in the menu bar (T29). Its crate was already in Cargo.lock.
+tauri = { version = "2.12.7", features = ["tray-icon"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+tauri-plugin-global-shortcut = "2"
+
+# The tracker reads only NSWorkspace (the app in front, sleep and wake), the screen lock
+# notifications and the idle time. No window list, so no Screen Recording or Accessibility.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+block2 = "0.6"

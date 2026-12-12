@@ -1,0 +1,1 @@
+{ "minScore": 0.75, "maxDrift": 0.1, "timeouts": { "case": 60000, "run": 900000 } }
