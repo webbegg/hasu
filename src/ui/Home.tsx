@@ -8,6 +8,7 @@ import { CardView } from './Cards'
 import { CardHead, ReplyButton } from './CardHead'
 import { Deck } from './GoThrough'
 import { Mark } from './Mark'
+import { ScrollArea } from './ScrollArea'
 import { LiveText, LongText, ReplyChips, type Wait } from './Stream'
 
 const ease = [0.2, 0.8, 0.2, 1] as const
@@ -126,40 +127,44 @@ export function Home({
   onLine?: () => void
 }) {
   const home = homeOf(state)
+  // One scroll view holds the deck and the line slot, so a tall card in one pushes the other down
+  // (the home scrolls) instead of the deck spilling over the slot.
   return (
-    <main className="home">
-      <Deck
-        state={state}
-        cards={stackOf(state)}
-        waiting={home.waiting}
-        act={act}
-        dismiss={stack.dismiss}
-        undismiss={stack.undismiss}
-        later={stack.later}
-        onClear={stack.clear}
-        onLine={onLine}
-        onReply={onReply}
-        onComposer={onComposer}
-        keys={keys}
-      >
-        <p className="deck-empty-title">{home.empty}</p>
-        {home.next && <p className="deck-empty-next">{home.next}</p>}
-      </Deck>
-      <div className="home-foot">
-        <LineSlot state={state} line={home.line} act={act} onSay={onSay} onHistory={onHistory} onReply={onReply} wait={wait} />
-        <div className="home-row">
-          {home.handledLine ? (
-            <button className="home-handled num" onClick={onHistory}>
-              {home.handledLine}
+    <ScrollArea className="home" viewClassName="home-view">
+      <main className="home-body">
+        <Deck
+          state={state}
+          cards={stackOf(state)}
+          waiting={home.waiting}
+          act={act}
+          dismiss={stack.dismiss}
+          undismiss={stack.undismiss}
+          later={stack.later}
+          onClear={stack.clear}
+          onLine={onLine}
+          onReply={onReply}
+          onComposer={onComposer}
+          keys={keys}
+        >
+          <p className="deck-empty-title">{home.empty}</p>
+          {home.next && <p className="deck-empty-next">{home.next}</p>}
+        </Deck>
+        <div className="home-foot">
+          <LineSlot state={state} line={home.line} act={act} onSay={onSay} onHistory={onHistory} onReply={onReply} wait={wait} />
+          <div className="home-row">
+            {home.handledLine ? (
+              <button className="home-handled num" onClick={onHistory}>
+                {home.handledLine}
+              </button>
+            ) : (
+              <span />
+            )}
+            <button className="home-history" onClick={onHistory}>
+              History ›
             </button>
-          ) : (
-            <span />
-          )}
-          <button className="home-history" onClick={onHistory}>
-            History ›
-          </button>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </ScrollArea>
   )
 }
