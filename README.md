@@ -7,7 +7,7 @@ A calm, chat-first personal day assistant that shows one thing at a time.
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 
-<!-- screenshot -->
+![Hasu chat view](docs/screenshots/chat.png)
 
 Hasu (蓮, lotus) is a clickable prototype of a personal assistant. It shows one thing at a time, and the day's conventions do the work so you don't have to configure anything. The backend is mocked, so you can try the whole flow before anything real exists.
 
@@ -34,6 +34,16 @@ The design decisions are in [docs/DESIGN.md](docs/DESIGN.md).
 - **Mac menu bar app.** A lotus in the menu bar slides Hasu in as a panel, with notices, a Settings window, global shortcuts and a local SQLite store.
 - **Answer cards and a Claude brain.** In dev, free text can go to Claude through your own Claude Code login. Rituals are always built by Hasu's rules, never by the model.
 - **Calm by rule.** Literal English, exact 24-hour times, no `!`, motion of 120, 180 or 260 ms with no bounce, and a screen reader announcer.
+
+## Screenshots
+
+![Open the day: one question at a time](docs/screenshots/open-day.png)
+
+Open the day asks one question at a time, each with Skip.
+
+![A drafted Slack reply waiting above a focus block](docs/screenshots/one-thing.png)
+
+The home is the top waiting card. A reply to Sam is drafted and nothing is sent until you tap Send.
 
 ## Run it
 
