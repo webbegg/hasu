@@ -47,6 +47,23 @@ describe('the home (T42, S6)', () => {
     expect(html).toContain('Earlier today: 1 handled')
   })
 
+  it('a waiting card (or "Nothing needs you.") and an answer card share one scroll view, so they stack and never overlap', () => {
+    // Layout is not computed in static markup, so this checks the structure the CSS relies on: the deck and
+    // the line slot are both inside the home's one scroll area, which grows with them instead of the deck
+    // spilling over the slot (the overlap bug).
+    const answer = (s: State): State =>
+      post(s, { id: 'ans', from: 'hasu', card: { kind: 'answer', id: 'ans', title: 'Saturday with Nico', rows: [{ text: 'Park' }], chips: [], status: 'open' } })
+    const waiting = answer(post(initialState(at('10:50')), { id: 'm1', from: 'hasu', card: choice('c1') }))
+    const empty = answer(initialState(at('10:50')))
+    for (const s of [waiting, empty]) {
+      const html = render(s)
+      const view = html.match(/<div class="scroll-view home-view"[^>]*>([\s\S]*)<\/div><div class="scroll-thumb"/)?.[1] ?? ''
+      expect(view).toContain('aria-label="What waits"')
+      expect(view).toContain('class="home-foot"')
+      expect(view).toContain('Saturday with Nico')
+    }
+  })
+
   it('after a focus block, the "Block done" line opens what waited in History', () => {
     let s = reduce(initialState(at('12:00')), { type: 'focusStart', blockId: 'focus2' })
     s = post(s, { id: 'b', from: 'hasu', card: { kind: 'brief', id: 'b', title: 'Notes', at: at('13:30'), points: [], status: 'open' } })
